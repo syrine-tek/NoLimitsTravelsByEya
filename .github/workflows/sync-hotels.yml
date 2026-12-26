@@ -1,0 +1,92 @@
+name: NLT - Synchronisation des hotels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nlt-sync-supabase
+  cancel-in-progress: false
+
+jobs:
+  sync-hotels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    defaults:
+      run:
+        working-directory: agent
+
+    steps:
+
+      - name: Recuperer le projet
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verifier les secrets Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python -c "import os; assert os.getenv('SUPABASE_URL') and os.getenv('SUPABASE_SECRET_KEY'), 'Secrets Supabase manquants'"
+
+      - name: Collecter les hotels et les offres
+        run: |
+          python agent.py --all --delay 3 --out output
+
+      - name: Verifier le catalogue
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("output/hotels.json")
+
+          if not path.is_file():
+              raise SystemExit("Catalogue introuvable")
+
+          data = json.loads(
+              path.read_text(encoding="utf-8")
+          )
+
+          hotels = data.get("hotels", [])
+          offers = data.get("offers", [])
+          errors = data.get("errors", [])
+          discovered = data.get("discovered_count", 0)
+
+          if not hotels:
+              raise SystemExit("Catalogue vide")
+
+          if errors or len(hotels) != discovered:
+              raise SystemExit(
+                  "Collecte incomplete. Synchronisation annulee."
+              )
+
+          print(f"Hotels collectes : {len(hotels)}")
+          print(f"Offres collectees : {len(offers)}")
+          print("Catalogue valide")
+          PY
+
+      - name: Synchroniser avec Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python sync_supabase.py
+
+      - name: Synchronisation terminee
+        run: |
+          echo "Synchronisation NLT terminee."
