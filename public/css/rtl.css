@@ -1,0 +1,218 @@
+/* Sélecteur commun FR / EN / AR — No Limits Travels by Eya */
+.nlt-language {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    color: #46513c;
+    border: 1px solid #d8dfd0;
+    border-radius: 12px;
+}
+.nlt-language-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.nlt-language-globe {
+    margin-inline-start: 11px;
+    font-size: 16px;
+    color: #718063;
+    pointer-events: none;
+}
+.nlt-language select {
+    color: #46513c;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 11px 9px 11px 7px;
+    cursor: pointer;
+    max-width: 160px;
+    direction: ltr;
+}
+.nlt-language select:focus-visible {
+    outline: 2px solid #8da180;
+    outline-offset: 3px;
+}
+#nltLanguageError:not([hidden]) {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    background: white;
+    color: #873d32;
+    border: 1px solid #d8dfd0;
+    width: 180px;
+    font-size: 12px;
+    padding: 8px;
+    border-radius: 8px;
+    z-index: 100;
+}
+.nlt-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar { gap: clamp(12px, 1.5vw, 22px); }
+.navbar .nav-menu { gap: clamp(12px, 1.3vw, 22px); }
+.navbar .logo { flex-shrink: 0; }
+@media (max-width: 1220px) {
+    .navbar .logo { margin-inline-end: auto; }
+    .navbar .menu-toggle { display: block; order: 2; }
+    .navbar .nlt-language { order: 1; }
+    .navbar .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        width: 100%;
+        background: var(--cream, #f5f5ef);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px;
+        box-shadow: 0 5px 10px #00000015;
+    }
+    .navbar .nav-menu.active { display: flex; }
+}
+@media (max-width: 600px) {
+    .nlt-header-actions { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .nlt-language select { font-size: 12px; padding: 8px 4px; max-width: 124px; }
+    .nlt-language-globe { margin-inline-start: 7px; font-size: 13px; }
+    .navbar { gap: 10px; }
+    .header-inner { gap: 8px; }
+    .header-inner .brand img { width: min(130px, 31vw); }
+}
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    font-family: Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .footer-column h3 {
+    font-family: Tahoma, Arial, sans-serif;
+    letter-spacing: normal;
+}
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .hero-subtitle { letter-spacing: normal; }
+html[dir="rtl"] .footer-column,
+html[dir="rtl"] .footer-about,
+html[dir="rtl"] .about-content,
+html[dir="rtl"] .hotel-card,
+html[dir="rtl"] .hotel-field label,
+html[dir="rtl"] .nlt-picker-option,
+html[dir="rtl"] .nlt-picker-trigger,
+html[dir="rtl"] .nlt-guest-field,
+html[dir="rtl"] .hotel-description { text-align: start; }
+html[dir="rtl"] :is(input[type="date"],input[type="number"],input[type="email"],input[type="tel"],a[href^="mailto:"],a[href^="tel:"],video,.offer-price-amount,.offer-price-value,.hotel-card-price-amount,.nlt-ticket-price strong) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+html[dir="rtl"] :is(#offerForm, #offersGrid) .nlt-picker-panel {
+    right: -10px;
+    left: auto;
+}
+html[dir="rtl"] :is(#offerForm, #offersGrid) .nlt-picker[data-kind="tag"] .nlt-picker-panel {
+    left: -10px;
+    right: auto;
+}
+@media (max-width: 700px) {
+    html[dir="rtl"] :is(#offerForm, #offersGrid) .nlt-picker-panel,
+    html[dir="rtl"] :is(#offerForm, #offersGrid) .nlt-picker[data-kind="tag"] .nlt-picker-panel {
+        right: 0;
+        left: auto;
+        max-width: 100%;
+    }
+}
+html[dir="rtl"] .nlt-action-arrow { transform: rotate(180deg); }
+html[dir="rtl"] .gallery-overlay { text-align: start; }
+html[dir="rtl"] .nlt-picker-trigger-count { unicode-bidi: isolate; }
+/* La description originale n'est pas présentée comme une traduction. */
+[data-nlt-fallback] { position: relative; }
+html[lang="en"] [data-nlt-fallback]::before {
+    content: "Original description · ";
+    color: #687462;
+    font-weight: 600;
+    font-size: .82em;
+}
+html[lang="ar"] [data-nlt-fallback]::before {
+    content: "الوصف الأصلي · ";
+    color: #687462;
+    font-weight: 600;
+    font-size: .82em;
+}
+#reservationDialog .nlt-guest-grid { align-items: stretch; }
+#reservationDialog .nlt-guest-field { display: flex; flex-direction: column; gap: 6px; }
+#reservationDialog .nlt-guest-field input { margin-top: auto; height: 48px; }
+/* Nouveau sélecteur de langues */
+
+.nlt-language {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    background: #edefe8;
+    border: none;
+    border-radius: 50px;
+    padding: 5px;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.nlt-language select {
+    display: none !important;
+}
+
+.nlt-language .lang-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #7b8274;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.nlt-language .lang-btn:hover {
+    background: #dce2d5;
+    color: #46513c;
+}
+
+.nlt-language .lang-btn.active {
+    background: #46513c;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(70, 81, 60, 0.15);
+}
+
+@media (max-width: 600px) {
+    .nlt-language {
+        padding: 4px;
+        gap: 2px;
+    }
+
+    .nlt-language .lang-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+}

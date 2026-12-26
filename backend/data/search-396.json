@@ -1,0 +1,93 @@
+
+{
+    "success": true,
+    "demo": true,
+    "hotel": {
+        "id": "396",
+        "name": "Iberostar Selection Kantaoui Bay",
+        "cityId": "34",
+        "city": "Sousse",
+        "starRating": 5
+    },
+    "searchParams": {
+        "checkIn": "2026-12-31",
+        "checkOut": "2027-01-01",
+        "adults": 2,
+        "children": 0,
+        "rooms": 1
+    },
+    "currency": "TND",
+    "cheapestPrice": 1152,
+    "offers": [
+        {
+            "room": "Double Room",
+            "boarding": "Soft All Inclusive",
+            "price": 1152
+        },
+        {
+            "room": "Wellness Room",
+            "boarding": "Soft All Inclusive",
+            "price": 1180
+        },
+        {
+            "room": "Double Pool View",
+            "boarding": "Soft All Inclusive",
+            "price": 1180
+        },
+        {
+            "room": "Sea Side Room",
+            "boarding": "Soft All Inclusive",
+            "price": 1208
+        },
+        {
+            "room": "Double Sea View",
+            "boarding": "Soft All Inclusive",
+            "price": 1244
+        },
+        {
+            "room": "Junior Suite",
+            "boarding": "Soft All Inclusive",
+            "price": 1310
+        },
+        {
+            "room": "Suite Senior",
+            "boarding": "Soft All Inclusive",
+            "price": 1451
+        },
+        {
+            "room": "Double Room",
+            "boarding": "All Inclusive",
+            "price": 1182
+        },
+        {
+            "room": "Wellness Room",
+            "boarding": "All Inclusive",
+            "price": 1210
+        },
+        {
+            "room": "Double Pool View",
+            "boarding": "All Inclusive",
+            "price": 1210
+        },
+        {
+            "room": "Sea Side Room",
+            "boarding": "All Inclusive",
+            "price": 1238
+        },
+        {
+            "room": "Double Sea View",
+            "boarding": "All Inclusive",
+            "price": 1274
+        },
+        {
+            "room": "Junior Suite",
+            "boarding": "All Inclusive",
+            "price": 1341
+        },
+        {
+            "room": "Suite Senior",
+            "boarding": "All Inclusive",
+            "price": 1481
+        }
+    ]
+}

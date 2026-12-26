@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>No Limits Travels by Eya | Teboulba</title>
+
+    <link rel="stylesheet" href="css/style.css?v=20261225-media-premium">
+
+<!-- GOOGLE FONTS -->
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="css/rtl.css?v=1">
+   <script src="js/i18n.js?v=2" defer></script>
+    <!-- Sélecteur FR / AR / EN compact (aucune modification CSS externe nécessaire) -->
+    <style id="nltLanguageSegmentStyle">
+        .nlt-language.nlt-language-segments {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
+            gap: 3px;
+            padding: 4px;
+            background: #edefe8;
+            border: 0;
+            border-radius: 999px;
+        }
+        .nlt-language-segments #nltLanguage {
+            display: none !important;
+        }
+        .nlt-language-segments .nlt-lang-segment {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 40px;
+            height: 34px;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: #71776c;
+            font: 600 12px/1 Arial, sans-serif;
+            letter-spacing: normal;
+            box-shadow: none;
+            cursor: pointer;
+            transition: background-color .2s ease, color .2s ease;
+        }
+        .nlt-language-segments .nlt-lang-segment:hover {
+            background: #dde3d8;
+            color: #46513c;
+        }
+        .nlt-language-segments .nlt-lang-segment[aria-pressed="true"] {
+            background: #46513c;
+            color: #fff;
+        }
+        .nlt-language-segments .nlt-lang-segment:focus-visible {
+            outline: 2px solid #8b9d76;
+            outline-offset: 2px;
+        }
+        @media (max-width: 600px) {
+            .nlt-language.nlt-language-segments { padding: 3px; gap: 2px; }
+            .nlt-language-segments .nlt-lang-segment { width: 33px; height: 32px; font-size: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nlt-language-segments .nlt-lang-segment { transition: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="navbar">
+
+            <!-- Logo -->
+            <a href="#accueil" class="logo">
+                <img src="images/logo .png"
+                     alt="No Limits Travels by Eya">
+            </a>
+
+            <!-- Menu mobile -->
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Ouvrir le menu"
+                    aria-controls="nav-menu"
+                    aria-expanded="false">
+                &#9776;
+            </button>
+
+            <!-- Navigation -->
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#accueil">Accueil</a>
+                <a href="hotels.html">Hôtels</a>
+                <a href="#apropos">À propos</a>
+                <a href="#services">Services</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#galerie">Galerie</a>
+
+                <a href="#contact" class="contact-btn">
+                    Contactez-nous
+                </a>
+            </nav>
+            <div class="nlt-language nlt-language-segments" data-nlt-skip role="group" aria-label="Langue / Language / اللغة">
+                <select id="nltLanguage" hidden aria-hidden="true" tabindex="-1">
+                    <option value="fr" lang="fr">Français</option>
+                    <option value="ar" lang="ar" dir="rtl">العربية</option>
+                    <option value="en" lang="en">English</option>
+                </select>
+                <button type="button" class="nlt-lang-segment" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+                <button type="button" class="nlt-lang-segment" data-lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+                <button type="button" class="nlt-lang-segment" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+                <small id="nltLanguageError" hidden role="status">FR / EN / AR — indisponible / unavailable / غير متاح</small>
+            </div>
+
+        </div>
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+        
+<!-- HERO SECTION -->
+<section id="accueil" class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-subtitle">
+            Votre agence de voyage à Teboulba
+        </span>
+
+        <h1>Le monde vous attend.</h1>
+
+        <p>
+            Voyagez sans limites, créez des souvenirs
+            inoubliables avec No Limits Travels by Eya.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="hotels.html" class="btn-primary">
+                Découvrir nos hôtels
+            </a>
+
+            <a href="#contact" class="btn-secondary">
+                Contactez-nous
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+<!-- SECTION A PROPOS -->
+<section id="apropos" class="about">
+
+    <div class="about-container">
+
+        <!-- Photo de l'agence -->
+        <div class="about-image">
+            <img src="images/AGENCE.jpeg"
+                 alt="Agence No Limits Travels by Eya à Teboulba"
+                 loading="lazy">
+        </div>
+
+        <!-- Présentation de l'agence -->
+        <div class="about-content">
+
+            <span class="about-subtitle">
+                À propos de nous
+            </span>
+
+            <h2>Bien plus qu’un voyage, une histoire à vivre.</h2>
+
+            <p>
+                Chez No Limits Travels by Eya, 
+                nous croyons que chaque voyage est une promesse de découvertes,
+                d’émotions et de souvenirs précieux.
+            </p>
+
+            <p>
+                Née d’une passion pour l’évasion, 
+                notre agence, située à Teboulba,
+                vous accompagne dans la réalisation de vos envies,
+                des premières idées jusqu’au départ.
+            </p>
+
+            <p>
+                Parce que chaque rêve est différent,
+                nous mettons tout notre cœur à créer des expériences qui vous ressemblent,
+                selon vos envies et votre budget.
+            </p>
+
+            <p>
+                Notre engagement : vous offrir bien plus qu’une destination,
+                une expérience inoubliable.
+            </p>
+            <p>
+            No Limits Travels by Eya — Beyond destinations, closer to dreams.
+            </p>
+
+            <a href="#contact" class="about-btn">
+                Rencontrons-nous
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Mission, vision et valeurs -->
+    <div class="about-values">
+
+        <article class="value-card">
+            <h3>Notre mission</h3>
+            <p>
+                Faciliter vos voyages et vous accompagner
+                à chaque étape de votre projet.
+            </p>
+        </article>
+
+        <article class="value-card">
+            <h3>Notre vision</h3>
+            <p>
+                Rendre le voyage accessible et créer
+                des expériences enrichissantes.
+            </p>
+        </article>
+
+        <article class="value-card">
+            <h3>Nos valeurs</h3>
+            <p>
+                Passion, professionnalisme, écoute,
+                transparence et confiance.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+        
+<!-- SECTION NOS SERVICES -->
+<section id="services" class="services">
+
+    <div class="services-container">
+
+        <!-- Titre de la section -->
+        <div class="services-heading">
+
+            <h2>Découvrez tous nos services</h2>
+
+            <p>
+                Nous vous accompagnons dans tous vos
+                projets de voyage, en Tunisie et
+                à travers le monde.
+            </p>
+
+        </div>
+
+        <!-- Liste des services -->
+        <div class="services-grid">
+
+            <!-- Service 1 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-hotel"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Réservation d'hôtels</h3>
+
+                <p>
+                    Découvrez des hébergements adaptés
+                    à vos envies et à votre budget,
+                    en Tunisie et à l'étranger.
+                </p>
+            </article>
+
+            <!-- Service 2 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-passport"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Traitement de visa</h3>
+
+                <p>
+                    Assistance et accompagnement dans
+                    la préparation de vos dossiers
+                    de demande de visa.
+                </p>
+            </article>
+
+            <!-- Service 3 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-plane"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Billets d'avion</h3>
+
+                <p>
+                    Réservation de billets d'avion
+                    vers vos destinations préférées,
+                    selon vos besoins.
+                </p>
+            </article>
+
+            <!-- Service 4 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-ship"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Billets de bateau</h3>
+
+                <p>
+                    Organisation de vos traversées
+                    maritimes et réservation
+                    de billets de bateau.
+                </p>
+            </article>
+
+            <!-- Service 5 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-kaaba"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3 lang="ar" dir="rtl">رحلات عمرة</h3>
+
+                <p>
+                    Accompagnement dans l'organisation
+                    de votre voyage spirituel
+                    vers les lieux saints.
+                </p>
+            </article>
+
+            <!-- Service 6 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-van-shuttle"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Transferts aéroport</h3>
+
+                <p>
+                    Des solutions de transport
+                    adaptées à vos déplacements
+                    depuis et vers les aéroports.
+                </p>
+            </article>
+
+            <!-- Service 7 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-heart"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Voyages de noces</h3>
+
+                <p>
+                    Des séjours romantiques et
+                    personnalisés pour célébrer
+                    vos plus beaux moments à deux.
+                </p>
+            </article>
+
+            <!-- Service 8 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-earth-americas"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Voyages à la carte</h3>
+
+                <p>
+                    Des programmes personnalisés
+                    selon vos envies, vos dates
+                    et votre budget.
+                </p>
+            </article>
+
+            <!-- Service 9 -->
+            <article class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-mountain-sun"
+                       aria-hidden="true"></i>
+                </div>
+
+                <h3>Excursions touristiques</h3>
+
+                <p>
+                    Découvrez de nouveaux paysages,
+                    des activités et des expériences
+                    enrichissantes.
+                </p>
+            </article>
+
+        </div>
+
+        <!-- Bouton de contact -->
+        <div class="services-contact">
+            <a href="#contact" class="services-btn">
+                Contactez-nous pour en savoir plus
+            </a>
+        </div>
+
+    </div>
+
+</section>
+        
+<!-- SECTION DESTINATIONS -->
+<section id="destinations" class="destinations">
+
+    <div class="destinations-container">
+
+        <!-- Titre de la section -->
+        <div class="destinations-heading">
+
+            <h2>Explorez le monde avec nous</h2>
+
+            <p>
+                Trouvez l'inspiration pour votre
+                prochaine aventure et découvrez
+                des destinations inoubliables.
+            </p>
+
+        </div>
+
+        <!-- Grille des destinations -->
+        <div class="destinations-grid">
+
+            <!-- THAILANDE -->
+            <article class="destination-card">
+
+                <img src="images/destinations/thailande.jpg"
+                     alt="Plage tropicale en Thaïlande"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>Thaïlande</h3>
+                    <p>Évasion tropicale et exotisme</p>
+                </div>
+
+            </article>
+
+            <!-- TURQUIE -->
+            <article class="destination-card">
+
+                <img src="images/destinations/turkey.jpg"
+                     alt="Istanbul en Turquie"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>Turquie</h3>
+                    <p>Culture, histoire et découverte</p>
+                </div>
+
+            </article>
+
+            <!-- DUBAI -->
+            <article class="destination-card">
+
+                <img src="images/destinations/dubai.jpg"
+                     alt="Paysage urbain de Dubaï"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>Dubaï</h3>
+                    <p>Luxe, modernité et dépaysement</p>
+
+                </div>
+
+            </article>
+
+            <!-- ARABIE SAOUDITE -->
+            <article class="destination-card">
+
+                <img src="images/destinations/arabia saoudia.jpg"
+                     alt="La Mecque en Arabie saoudite"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>Arabie saoudite</h3>
+                    <p>Voyages spirituels et découvertes</p>
+                </div>
+
+            </article>
+
+            <!-- FRANCE -->
+            <article class="destination-card">
+
+                <img src="images/destinations/france.jpg"
+                     alt="Tour Eiffel à Paris"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>France</h3>
+                    <p>Charme, culture et élégance</p>
+
+                </div>
+
+            </article>
+
+            <!-- TUNISIE -->
+            <article class="destination-card">
+
+                <img src="images/destinations/tunisie.jpg"
+                     alt="Paysage méditerranéen en Tunisie"
+                     loading="lazy">
+
+                <div class="destination-info">
+                    <h3>Tunisie</h3>
+                    <p>Découvrez les trésors de notre pays</p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- Invitation à contacter l'agence -->
+        <div class="destinations-bottom">
+
+            <p>Une autre destination vous fait rêver ?</p>
+
+            <a href="#contact" class="destination-btn">
+                Parlons de votre prochain voyage
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+<!-- SECTION GALERIE -->
+<section id="galerie" class="gallery">
+
+    <div class="gallery-container">
+
+        <!-- TITRE -->
+        <div class="gallery-heading">
+
+            <h2>Notre univers en images</h2>
+
+            <p>
+                Découvrez notre agence, nos moments forts
+                et notre passion du voyage à travers
+                nos photos et vidéos.
+            </p>
+
+        </div>
+
+        <!-- FILTRES -->
+        <div class="gallery-filters">
+
+            <button type="button" class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                Tout
+            </button>
+
+            <button type="button" class="filter-btn"
+                    data-filter="photo"
+                    aria-pressed="false">
+                Photos
+            </button>
+
+            <button type="button" class="filter-btn"
+                    data-filter="video"
+                    aria-pressed="false">
+                Vidéos
+            </button>
+
+        </div>
+
+        <!-- GALERIE -->
+        <div class="gallery-grid">
+
+            <!-- PHOTO 1 -->
+            <button type="button" class="gallery-item"
+                    data-type="photo"
+                    data-src="images/galerie/agence1.jpeg"
+                    aria-label="Agrandir la photo de notre agence">
+
+                <img src="images/galerie/agence1.jpeg"
+                     alt="Notre agence"
+                     loading="lazy">
+
+                <span class="gallery-overlay">
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
+                    <span>Notre agence</span>
+                </span>
+
+            </button>
+
+            <!-- PHOTO 2 -->
+            <button type="button" class="gallery-item"
+                    data-type="photo"
+                    data-src="images/galerie/agence2.jpeg"
+                    aria-label="Agrandir la photo de notre inauguration">
+
+                <img src="images/galerie/agence2.jpeg"
+                     alt="Notre inauguration"
+                     loading="lazy">
+
+                <span class="gallery-overlay">
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
+                    <span>Notre inauguration</span>
+                </span>
+
+            </button>
+
+            <!-- PHOTO 3 -->
+            <button type="button" class="gallery-item"
+                    data-type="photo"
+                    data-src="images/galerie/agence3.jpeg"
+                    aria-label="Agrandir la photo de notre équipe">
+
+                <img src="images/galerie/agence3.jpeg"
+                     alt="Notre équipe"
+                     loading="lazy">
+
+                <span class="gallery-overlay">
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
+                    <span>Notre équipe</span>
+                </span>
+
+            </button>
+                        <!-- PHOTO 3 -->
+            <button type="button" class="gallery-item"
+                    data-type="photo"
+                    data-src="images/galerie/agence4.jpeg"
+                    aria-label="Agrandir la photo de notre équipe">
+
+                <img src="images/galerie/agence4.jpeg"
+                     alt="Notre équipe"
+                     loading="lazy">
+
+                <span class="gallery-overlay">
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
+                    <span>Notre équipe</span>
+                </span>
+
+            </button>
+
+<!-- VIDEO 1 : THAÏLANDE -->
+
+<button type="button" class="gallery-item"
+        data-type="video"
+        data-src="images/videos/coulisses.mp4"
+        aria-label="Regarder les coulisses de l’agence">
+
+    <video src="images/videos/coulisses.mp4"
+           preload="metadata"
+           muted
+           playsinline
+           aria-hidden="true"
+           disablepictureinpicture>
+    </video>
+
+    <span class="play-icon">
+        <i class="fa-solid fa-play"
+           aria-hidden="true"></i>
+    </span>
+
+    <span class="gallery-overlay">
+        <span>Les coulisses de l’agence</span>
+    </span>
+
+</button>
+
+
+<!-- VIDEO 2 : OMRA -->
+
+<button type="button" class="gallery-item"
+        data-type="video"
+        data-src="images/videos/OMRA.mp4"
+        aria-label="Regarder la vidéo Omra">
+
+    <video src="images/videos/OMRA.mp4"
+           preload="metadata"
+           muted
+           playsinline
+           aria-hidden="true"
+           disablepictureinpicture>
+    </video>
+
+    <span class="play-icon">
+        <i class="fa-solid fa-play"
+           aria-hidden="true"></i>
+    </span>
+
+    <span class="gallery-overlay">
+        <span>رحلات العمرة</span>
+    </span>
+
+</button>
+
+
+<!-- VIDEO 3 : ISTANBUL -->
+
+<button type="button" class="gallery-item"
+        data-type="video"
+        data-src="images/videos/ISTANBUL.mp4"
+        aria-label="Regarder la vidéo Istanbul">
+
+    <video src="images/videos/ISTANBUL.mp4"
+           preload="metadata"
+           muted
+           playsinline
+           aria-hidden="true"
+           disablepictureinpicture>
+    </video>
+
+    <span class="play-icon">
+        <i class="fa-solid fa-play"
+           aria-hidden="true"></i>
+    </span>
+
+    <span class="gallery-overlay">
+        <span>Découvrez Istanbul</span>
+    </span>
+
+</button>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- SECTION CONTACT -->
+<section id="contact" class="contact">
+
+    <div class="contact-container">
+
+        <!-- TITRE -->
+        <div class="contact-heading">
+
+            <h2>Parlons de votre prochain voyage</h2>
+
+            <p>
+                Une question, un projet ou une envie
+                d'évasion ? Notre équipe est à votre écoute.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- COORDONNEES -->
+            <div class="contact-info">
+
+                <h3>Contactez-nous</h3>
+
+                <!-- TELEPHONE -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <h4>Téléphone</h4>
+
+                        <a href="tel:+21624063569">
+                            +216 24 063 569
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <h4>Email professionnel</h4>
+
+                        <a href="mailto:nolimits.teboulba@nolimitstravels.tn">
+                            nolimits.teboulba@nolimitstravels.tn
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- ADRESSE -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <h4>Notre adresse</h4>
+
+                        <p>
+                            16 Av. Habib Bourguiba,<br>
+                            Teboulba 5080, Monastir,<br>
+                            Tunisie
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- BOUTONS DE CONTACT -->
+                <div class="contact-buttons">
+
+                    <a href="tel:+21624063569"
+                       class="call-btn">
+
+                        <i class="fa-solid fa-phone"
+                           aria-hidden="true"></i>
+                        Appelez-nous
+
+                    </a>
+
+                    <a href="mailto:nolimits.teboulba@nolimitstravels.tn"
+                       class="email-btn">
+
+                        <i class="fa-solid fa-envelope"
+                           aria-hidden="true"></i>
+                        Envoyer un email
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- GOOGLE MAPS -->
+            <div class="contact-map">
+
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3242.4542710259507!2d10.9636517!3d35.6411779!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13021700719f5007%3A0x7e9b587d72cb071!2sNo%20Limits%20Travels%20with%20Eyaa!5e0!3m2!1sfr!2stn!4v1797972642460!5m2!1sfr!2stn" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+                <a href="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3242.4542710259507!2d10.9636517!3d35.6411779!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13021700719f5007%3A0x7e9b587d72cb071!2sNo%20Limits%20Travels%20with%20Eyaa!5e0!3m2!1sfr!2stn!4v1797972642460!5m2!1sfr!2stn"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="map-btn">
+
+                    <i class="fa-solid fa-location-arrow"
+                       aria-hidden="true"></i>
+
+                    Obtenir l'itinéraire
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- COLONNE 1 : AGENCE -->
+
+            <div class="footer-about">
+
+                <a href="#accueil" class="footer-logo">
+
+                    <img src="images/logo .png"
+                         alt="No Limits Travels by Eya">
+
+                </a>
+
+                <p>
+                    Votre partenaire pour découvrir le monde
+                    et réaliser vos rêves de voyage.
+                    Voyagez sans limites avec
+                    No Limits Travels by Eya.
+                </p>
+
+            </div>
+
+
+            <!-- COLONNE 2 : NAVIGATION -->
+
+            <div class="footer-column">
+
+                <h3>Navigation</h3>
+
+                <ul class="footer-links">
+
+                    <li><a href="#accueil">Accueil</a></li>
+
+                    <li><a href="#apropos">À propos</a></li>
+
+                    <li><a href="#services">Nos services</a></li>
+
+                    <li><a href="#destinations">Destinations</a></li>
+
+                    <li><a href="#galerie">Galerie</a></li>
+
+                    <li><a href="#contact">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLONNE 3 : SERVICES -->
+
+            <div class="footer-column">
+
+                <h3>Nos services</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="#services">Réservation d'hôtels</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Traitement de visa</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Billets d'avion</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Billets de bateau</a>
+                    </li>
+
+                    <li>
+                        <a href="#services" lang="ar">رحلات عمرة</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Transferts aéroport</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Voyages de noces</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Voyages à la carte</a>
+                    </li>
+
+                    <li>
+                        <a href="#services">Excursions touristiques</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLONNE 4 : CONTACT -->
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-contact">
+
+                    <!-- TELEPHONE -->
+
+                    <li>
+
+                        <i class="fa-solid fa-phone"
+                           aria-hidden="true"></i>
+
+                        <a href="tel:+21624063569">
+                            +216 24 063 569
+                        </a>
+
+                    </li>
+
+                    <!-- EMAIL -->
+
+                    <li>
+
+                        <i class="fa-solid fa-envelope"
+                           aria-hidden="true"></i>
+
+                        <a href="mailto:nolimits.teboulba@nolimitstravels.tn">
+                            nolimits.teboulba@nolimitstravels.tn
+                        </a>
+
+                    </li>
+
+                    <!-- ADRESSE -->
+
+                    <li>
+
+                        <i class="fa-solid fa-location-dot"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            16 Av. Habib Bourguiba,<br>
+                            Teboulba 5080,<br>
+                            Monastir, Tunisie.
+                        </span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARTIE INFERIEURE DU FOOTER -->
+
+        <div class="footer-bottom">
+
+            <!-- COPYRIGHT -->
+
+            <p class="footer-copyright">
+
+                &copy; <span id="current-year">2026</span>
+                No Limits Travels by Eya.
+                Tous droits réservés.
+
+            </p>
+
+
+            <!-- RESEAUX SOCIAUX -->
+
+            <div class="footer-bottom-social">
+
+                <!-- INSTAGRAM -->
+
+                <a href="https://www.instagram.com/no.limits.travels.teboulba/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <!-- FACEBOOK -->
+
+                <a href="https://www.facebook.com/profile.php?id=100081272741610"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BOUTON RETOUR EN HAUT -->
+
+<button id="back-to-top"
+        class="back-to-top"
+        type="button"
+        aria-label="Retour en haut"
+        hidden>
+
+    <i class="fa-solid fa-arrow-up"
+       aria-hidden="true"></i>
+
+</button>
+
+
+<!-- BOUTON WHATSAPP FLOTTANT -->
+
+<a href="https://wa.me/21624063569?text=Bonjour%2C%20je%20souhaite%20avoir%20des%20informations."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contactez-nous sur WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"
+       aria-hidden="true"></i>
+
+</a>
+<!-- GALERIE : LECTEUR VIDEO PREMIUM -->
+<dialog id="reelModal" class="reel-modal nlt-media-dialog" aria-labelledby="reelTitle">
+    <div class="reel-modal-content nlt-media-content">
+        <header class="nlt-media-header">
+            <div class="nlt-media-heading">
+                <span class="nlt-media-symbol" aria-hidden="true">
+                    <i class="fa-solid fa-film"></i>
+                </span>
+                <h2 id="reelTitle" class="nlt-media-title">Vidéo</h2>
+            </div>
+            <button type="button" id="closeReel" class="reel-close" aria-label="Fermer la vidéo" title="Fermer">&times;</button>
+        </header>
+
+        <div id="reelStage" class="nlt-media-stage">
+            <video id="reelPlayer" controls playsinline preload="metadata"></video>
+        </div>
+
+        <div id="reelControls" class="nlt-media-controls" hidden>
+            <div class="nlt-progress-row">
+                <input id="reelProgress" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position dans la vidéo" disabled>
+                <span id="reelTime" class="nlt-media-time">0:00 / 0:00</span>
+            </div>
+            <div class="nlt-controls-row">
+                <button id="reelToggle" class="nlt-media-action nlt-media-play" type="button" aria-label="Lire" title="Lire">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    <span id="reelToggleText">Lire</span>
+                </button>
+                <div class="nlt-controls-right">
+                    <button id="reelMute" class="nlt-media-action nlt-media-icon" type="button" aria-label="Couper le son" title="Couper le son">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                    </button>
+                    <button id="reelFullscreen" class="nlt-media-action nlt-media-icon" type="button" aria-label="Plein écran" title="Plein écran">
+                        <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <p id="reelError" class="nlt-media-error" hidden>
+            Cette vidéo ne peut pas être lue dans ce navigateur.
+            <a id="reelDownload" download>Télécharger la vidéo</a>
+        </p>
+    </div>
+</dialog>
+
+<!-- GALERIE : VISIONNEUSE PHOTOS PREMIUM -->
+<dialog id="nltPhotoModal" class="reel-modal nlt-media-dialog gallery-photo-modal" aria-labelledby="nltPhotoTitle">
+    <div class="reel-modal-content nlt-media-content">
+        <header class="nlt-media-header">
+            <div class="nlt-media-heading">
+                <span class="nlt-media-symbol" aria-hidden="true">
+                    <i class="fa-regular fa-image"></i>
+                </span>
+                <h2 id="nltPhotoTitle" class="nlt-media-title">Photo</h2>
+            </div>
+            <button type="button" id="nltClosePhoto" class="reel-close" aria-label="Fermer la photo" title="Fermer">&times;</button>
+        </header>
+        <div id="nltPhotoStage" class="nlt-media-stage nlt-photo-stage">
+            <img id="nltPhotoPlayer" alt="">
+        </div>
+        <div id="nltPhotoControls" class="nlt-photo-controls" hidden>
+            <button id="nltPrevPhoto" class="nlt-media-action nlt-media-icon" type="button" aria-label="Photo précédente" title="Photo précédente">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <span id="nltPhotoCount" class="nlt-media-time" aria-live="polite"></span>
+            <button id="nltNextPhoto" class="nlt-media-action nlt-media-icon" type="button" aria-label="Photo suivante" title="Photo suivante">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p id="nltPhotoError" class="nlt-media-error" hidden>La photo est indisponible.</p>
+    </div>
+</dialog>
+
+<!-- Le lecteur de galerie s'exécute dans le navigateur, pas dans Node.js. -->
+<script src="js/galerie.js?v=20261225-media-premium" defer></script>
+<script src="js/script.js" defer></script>
+
+    <!-- Relier les boutons au moteur multilingue existant -->
+    <script id="nltLanguageSegmentScript">
+    (() => {
+        function initializeLanguageSegments() {
+            const select = document.getElementById("nltLanguage");
+            const buttons = document.querySelectorAll(".nlt-language-segments .nlt-lang-segment");
+            if (!select || !buttons.length) return;
+
+            function updateButtons() {
+                const language = window.NLTI18n?.language || "fr";
+                buttons.forEach(button => {
+                    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+                });
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener("click", () => {
+                    if (button.dataset.lang === window.NLTI18n?.language) return;
+                    select.value = button.dataset.lang;
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
+                });
+            });
+
+            document.addEventListener("nlt:languagechange", updateButtons);
+            updateButtons();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initializeLanguageSegments, { once: true });
+        } else {
+            initializeLanguageSegments();
+        }
+    })();
+    </script>
+</body>
+</html>

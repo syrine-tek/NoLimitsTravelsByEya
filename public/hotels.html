@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Trouvez votre séjour idéal avec No Limits Travels by Eya à Teboulba. Recherchez un hôtel et demandez votre réservation par WhatsApp.">
+    <title>Hôtels | No Limits Travels by Eya</title>
+    <link rel="stylesheet" href="css/hotels.css?v=4.8-formules-voyageurs">
+
+    <link rel="stylesheet" href="css/rtl.css?v=1">
+<script src="js/i18n.js?v=2" defer></script>
+    <script src="js/hotels-api.js?v=5.0-i18n" defer></script>
+    <!-- Sélecteur FR / AR / EN compact (aucune modification CSS externe nécessaire) -->
+    <style id="nltLanguageSegmentStyle">
+        .nlt-language.nlt-language-segments {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            direction: ltr;
+            gap: 3px;
+            padding: 4px;
+            background: #edefe8;
+            border: 0;
+            border-radius: 999px;
+        }
+        .nlt-language-segments #nltLanguage {
+            display: none !important;
+        }
+        .nlt-language-segments .nlt-lang-segment {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 40px;
+            height: 34px;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: #71776c;
+            font: 600 12px/1 Arial, sans-serif;
+            letter-spacing: normal;
+            box-shadow: none;
+            cursor: pointer;
+            transition: background-color .2s ease, color .2s ease;
+        }
+        .nlt-language-segments .nlt-lang-segment:hover {
+            background: #dde3d8;
+            color: #46513c;
+        }
+        .nlt-language-segments .nlt-lang-segment[aria-pressed="true"] {
+            background: #46513c;
+            color: #fff;
+        }
+        .nlt-language-segments .nlt-lang-segment:focus-visible {
+            outline: 2px solid #8b9d76;
+            outline-offset: 2px;
+        }
+        @media (max-width: 600px) {
+            .nlt-language.nlt-language-segments { padding: 3px; gap: 2px; }
+            .nlt-language-segments .nlt-lang-segment { width: 33px; height: 32px; font-size: 11px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .nlt-language-segments .nlt-lang-segment { transition: none; }
+        }
+    </style>
+</head>
+<body id="top" class="nlt-hotels-v4">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand" aria-label="No Limits Travels by Eya — Accueil">
+                <img src="data:image/webp;base64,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" alt="No Limits Travels by Eya" width="200" height="90">
+            </a>
+            <div class="nlt-header-actions"><a class="button button-primary" href="index.html">Retour à l'accueil</a>
+            <div class="nlt-language nlt-language-segments" data-nlt-skip role="group" aria-label="Langue / Language / اللغة">
+                <select id="nltLanguage" hidden aria-hidden="true" tabindex="-1">
+                    <option value="fr" lang="fr">Français</option>
+                    <option value="ar" lang="ar" dir="rtl">العربية</option>
+                    <option value="en" lang="en">English</option>
+                </select>
+                <button type="button" class="nlt-lang-segment" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+                <button type="button" class="nlt-lang-segment" data-lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+                <button type="button" class="nlt-lang-segment" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+                <small id="nltLanguageError" hidden role="status">FR / EN / AR — indisponible / unavailable / غير متاح</small>
+            </div></div>
+        </div>
+    </header>
+    <main>
+        <!-- La recherche est réunie dans le hero, comme sur la page d'accueil. -->
+        <section class="hotel-hero" id="hotelHero" aria-labelledby="heroTitle">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <h1 id="heroTitle">Trouvez votre hôtel idéal</h1>
+                    <p class="hero-description">Explorez les hôtels de Tunisie et préparez votre prochain séjour avec No Limits Travels by Eya.</p>
+                </div>
+                <form id="offerForm" class="hotel-reservation-form nlt-search">
+                    <div class="nlt-search-top">
+                        <div class="nlt-search-field nlt-destination">
+                            <label for="destination"><span class="nlt-icon nlt-icon-pin" aria-hidden="true"></span> Destination</label>
+                            <select id="destination" required disabled><option value="">Chargement…</option></select>
+                        </div>
+                        <fieldset class="nlt-search-field nlt-dates">
+                            <legend class="nlt-visually-hidden">Dates du séjour</legend>
+                            <div class="nlt-date-label"><span class="nlt-icon nlt-icon-calendar" aria-hidden="true"></span> Dates du séjour</div>
+                            <div class="nlt-date-inputs">
+                                <div><label for="checkIn">Arrivée</label><input type="date" id="checkIn" required></div>
+                                <span class="nlt-date-arrow" aria-hidden="true">→</span>
+                                <div><label for="checkOut">Départ</label><input type="date" id="checkOut" required></div>
+                            </div>
+                        </fieldset>
+                        <details id="travellersPicker" class="nlt-travellers">
+                            <summary class="nlt-search-field">
+                                <span class="nlt-travellers-label"><span class="nlt-icon nlt-icon-users" aria-hidden="true"></span> Voyageurs</span>
+                                <span id="travellersSummary">1 chambre · 2 adultes</span>
+                            </summary>
+                            <div class="nlt-travellers-panel">
+                                <div class="hotel-field">
+                                    <label for="roomCount">Nombre de chambres</label>
+                                    <select id="roomCount" required>
+                                        <option value="1">1 chambre</option>
+                                        <option value="2">2 chambres</option>
+                                        <option value="3">3 chambres</option>
+                                    </select>
+                                </div>
+                                <div id="roomsContainer"></div>
+                                <button type="button" id="applyTravellers" class="button button-primary">Valider les voyageurs</button>
+                            </div>
+                        </details>
+                        <button type="submit" id="searchBtn" class="button button-primary search-button" disabled>Rechercher</button>
+                    </div>
+                    <div class="nlt-search-bottom">
+                        <div class="nlt-search-field">
+                            <label for="hotelSelect"><span class="nlt-icon nlt-icon-hotel" aria-hidden="true"></span> Hôtel (facultatif)</label>
+                            <select id="hotelSelect" disabled><option value="">Tous les hôtels</option></select>
+                        </div>
+                        <div class="nlt-search-field">
+                            <label for="hotelTagFilter"><span class="nlt-icon nlt-icon-tag" aria-hidden="true"></span> Équipements et préférences</label>
+                            <select id="hotelTagFilter" disabled><option value="">Tous les équipements</option></select>
+                        </div>
+                    </div>
+                    <p id="heroSearchStatus" class="nlt-search-status" role="status" aria-live="polite" hidden></p>
+                </form>
+            </div>
+        </section>
+        <section class="hotel-catalogue container" id="hotelCatalogue">
+            <p id="modeNotice" class="mode-notice" role="status">Connexion au service hôtelier…</p>
+            <div id="hotelDetails"></div>
+
+            <p id="offerStatus" class="status" role="status" aria-live="polite"></p>
+            <button type="button" id="quoteFallback" class="button whatsapp-booking-btn" hidden>Demander un devis par WhatsApp</button>
+
+            <div id="offerFilters" class="catalogue-tools" hidden>
+                <div class="hotel-field">
+                    <label for="maxPrice">Budget maximum (DT)</label>
+                    <input type="number" id="maxPrice" min="0" step="0.001" placeholder="Tous les prix">
+                </div>
+                <div class="hotel-field">
+                    <label for="boardingFilter">Type de pension</label>
+                    <select id="boardingFilter"><option value="">Toutes les pensions</option></select>
+                </div>
+                <div class="hotel-field">
+                    <label for="priceSort">Trier par</label>
+                    <select id="priceSort">
+                        <option value="asc">Prix croissant</option>
+                        <option value="desc">Prix décroissant</option>
+                    </select>
+                </div>
+                <label id="promotionFilterBox" class="promotion-filter" hidden>
+                    <input id="promotionOnly" type="checkbox"> Promotions uniquement
+                </label>
+            </div>
+            <div id="offersGrid" class="offers-grid"></div>
+
+            <div class="hotel-results-header">
+                <h2>Notre sélection d'hôtels</h2>
+                <p id="resultsCount"></p>
+            </div>
+            <div class="catalogue-tools">
+                <div class="hotel-field">
+                    <label for="hotelNameFilter">Nom de l'hôtel</label>
+                    <input type="search" id="hotelNameFilter" placeholder="Rechercher un hôtel">
+                </div>
+                <div class="hotel-field">
+                    <label for="starFilter">Catégorie</label>
+                    <select id="starFilter">
+                        <option value="0">Toutes les catégories</option>
+                        <option value="3">3 étoiles et plus</option>
+                        <option value="4">4 étoiles et plus</option>
+                        <option value="5">5 étoiles</option>
+                    </select>
+                </div>
+                <div class="hotel-field">
+                    <label for="hotelSort">Trier les hôtels</label>
+                    <select id="hotelSort">
+                        <option value="name">Nom A-Z</option>
+                        <option value="stars">Nombre d'étoiles</option>
+                    </select>
+                </div>
+            </div>
+            <p id="hotelStatus" class="status" role="status" aria-live="polite"></p>
+            <div id="hotelsGrid" class="hotels-grid"></div>
+        </section>
+    </main>
+
+    <dialog id="reservationDialog" class="reservation-dialog" aria-labelledby="reservationTitle">
+        <form id="reservationForm">
+            <div class="reservation-header">
+                <div class="nlt-reservation-heading">
+                    <span class="nlt-reservation-icon"><span class="nlt-icon nlt-icon-calendar" aria-hidden="true"></span></span>
+                    <h2 id="reservationTitle">Votre demande de réservation</h2>
+                </div>
+                <button class="close-reservation" id="closeReservation" type="button" aria-label="Fermer">×</button>
+            </div>
+            <div id="reservationSummary" class="reservation-summary"></div>
+            <div class="nlt-contact-fields">
+                <div class="hotel-field">
+                    <label for="clientName">Nom et prénom</label>
+                    <input type="text" id="clientName" autocomplete="name" placeholder="Votre nom complet" maxlength="100" required>
+                </div>
+                <div class="hotel-field">
+                    <label for="clientNotes">Remarques <span class="nlt-optional">(facultatif)</span></label>
+                    <textarea id="clientNotes" rows="2" maxlength="800" placeholder="Vue souhaitée, lit bébé, demandes particulières…"></textarea>
+                </div>
+            </div>
+            <div class="nlt-reservation-footer">
+                <p class="reservation-notice">L'agence vérifiera le prix et la disponibilité. Votre demande WhatsApp ne confirme pas encore la réservation.</p>
+                <button type="submit" class="button whatsapp-booking-btn full-width"><span class="nlt-icon nlt-icon-chat" aria-hidden="true"></span> Envoyer la demande sur WhatsApp <span aria-hidden="true">→</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="photoDialog" class="photo-dialog" aria-label="Photo de l'hôtel">
+        <button type="button" class="close-photo" id="closePhoto" aria-label="Fermer">&times;</button>
+        <img id="largePhoto" alt="">
+    </dialog>
+
+    <!-- FOOTER -->
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- COLONNE 1 : AGENCE -->
+
+            <div class="footer-about">
+
+                <a href="index.html#accueil" class="footer-logo">
+
+                    <img src="images/logo .png"
+                         alt="No Limits Travels by Eya">
+
+                </a>
+
+                <p>
+                    Votre partenaire pour découvrir le monde
+                    et réaliser vos rêves de voyage.
+                    Voyagez sans limites avec
+                    No Limits Travels by Eya.
+                </p>
+
+            </div>
+
+
+            <!-- COLONNE 2 : NAVIGATION -->
+
+            <div class="footer-column">
+
+                <h3>Navigation</h3>
+
+                <ul class="footer-links">
+
+                    <li><a href="index.html#accueil">Accueil</a></li>
+
+                    <li><a href="index.html#apropos">À propos</a></li>
+
+                    <li><a href="index.html#services">Nos services</a></li>
+
+                    <li><a href="index.html#destinations">Destinations</a></li>
+
+                    <li><a href="index.html#galerie">Galerie</a></li>
+
+                    <li><a href="index.html#contact">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLONNE 3 : SERVICES -->
+
+            <div class="footer-column">
+
+                <h3>Nos services</h3>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="index.html#services">Réservation d'hôtels</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Traitement de visa</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Billets d'avion</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Billets de bateau</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services" lang="ar">رحلات عمرة</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Transferts aéroport</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Voyages de noces</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Voyages à la carte</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#services">Excursions touristiques</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- COLONNE 4 : CONTACT -->
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <ul class="footer-contact">
+
+                    <!-- TELEPHONE -->
+
+                    <li>
+
+                        <i class="fa-solid fa-phone"
+                           aria-hidden="true"></i>
+
+                        <a href="tel:+21624063569">
+                            +216 24 063 569
+                        </a>
+
+                    </li>
+
+                    <!-- EMAIL -->
+
+                    <li>
+
+                        <i class="fa-solid fa-envelope"
+                           aria-hidden="true"></i>
+
+                        <a href="mailto:nolimits.teboulba@nolimitstravels.tn">
+                            nolimits.teboulba@nolimitstravels.tn
+                        </a>
+
+                    </li>
+
+                    <!-- ADRESSE -->
+
+                    <li>
+
+                        <i class="fa-solid fa-location-dot"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            16 Av. Habib Bourguiba,<br>
+                            Teboulba 5080,<br>
+                            Monastir, Tunisie.
+                        </span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARTIE INFERIEURE DU FOOTER -->
+
+        <div class="footer-bottom">
+
+            <!-- COPYRIGHT -->
+
+            <p class="footer-copyright">
+
+                &copy; <span id="current-year">2026</span>
+                No Limits Travels by Eya.
+                Tous droits réservés.
+
+            </p>
+
+
+            <!-- RESEAUX SOCIAUX -->
+
+            <div class="footer-bottom-social">
+
+                <!-- INSTAGRAM -->
+
+                <a href="https://www.instagram.com/no.limits.travels.teboulba/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+
+                    <i class="fa-brands fa-instagram"
+                       aria-hidden="true"></i>
+
+                </a>
+
+                <!-- FACEBOOK -->
+
+                <a href="https://www.facebook.com/profile.php?id=100081272741610"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+
+                    <i class="fa-brands fa-facebook-f"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Compatibilité avec script.js : aucun bouton retour en haut affiché. -->
+<span id="back-to-top" class="back-to-top" hidden inert aria-hidden="true"></span>
+
+    <script src="js/script.js"></script>
+
+<!-- BOUTON WHATSAPP FLOTTANT -->
+
+<a href="https://wa.me/21624063569?text=Bonjour%2C%20je%20souhaite%20avoir%20des%20informations."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contactez-nous sur WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"
+       aria-hidden="true"></i>
+
+</a>
+
+<!-- Menus visuels : améliorations locales des selects existants. -->
+<script>
+/* Menus de recherche et des offres : les selects natifs et leurs événements sont conservés. */
+(() => {
+    "use strict";
+    if (!window.MutationObserver) return;
+
+    const fields = [
+        { id: "destination", label: "Destination", kind: "city", icon: "pin", search: "Rechercher une ville" },
+        { id: "hotelSelect", label: "Hôtel", kind: "hotel", icon: "hotel", search: "Rechercher un hôtel" },
+        { id: "hotelTagFilter", label: "Équipements", kind: "tag", icon: "tag", search: "Rechercher un équipement" }
+    ];
+    const offerFields = [
+        { id: "offerRoomChoice", label: "Type de chambre", kind: "room", icon: "bed", search: "Rechercher une chambre" },
+        { id: "offerBoardingChoice", label: "Pension", kind: "boarding", icon: "food", search: "Rechercher une pension" },
+        { id: "offerRoomCountChoice", label: "Chambres demandées", kind: "room", icon: "bed", search: "Nombre de chambres" },
+        { id: "reservationFormula", label: "Formule souhaitée", kind: "formula", icon: "bed", search: "Rechercher une formule" }
+    ];
+    const menus = [];
+    const normalize = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    function node(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text != null) el.textContent = text;
+        return el;
+    }
+
+    function describe(option, config) {
+        const raw = (window.NLTI18n?.sourceText(option) ?? option.textContent).trim();
+        if (config.kind === "formula") {
+            if (option.value === "") {
+                return { name: raw, subtitle: "", count: "" };
+            }
+
+            // Libellé produit par hotels-api.js : chambre · pension — tarif DT.
+            const priceIndex = raw.lastIndexOf(" — ");
+            const details = priceIndex >= 0 ? raw.slice(0, priceIndex) : raw;
+            const parts = details.split(" · ");
+            return {
+                name: parts.shift().trim(),
+                subtitle: parts.join(" · "),
+                count: priceIndex >= 0 ? raw.slice(priceIndex + 3).trim() : ""
+            };
+        }
+        if (config.kind === "city" && option.value) {
+            // L'API existante affiche le nombre d'hôtels dans le libellé de la ville.
+            const match = raw.match(/^(.*?)\s*\(([\d\s]+)\s+hôtels?\)\s*$/i);
+            return {
+                name: match ? match[1].trim() : raw,
+                count: match ? match[2].trim() : "",
+                subtitle: option.dataset.country || "Tunisie"
+            };
+        }
+        return { name: raw, count: "", subtitle: "" };
+    }
+
+    function mount(config) {
+        const select = document.getElementById(config.id);
+        if (!select || select.tagName !== "SELECT") return;
+        const field = select.parentElement;
+        const label = field.querySelector("label");
+        const shell = node("div", "nlt-picker");
+        shell.dataset.kind = config.kind;
+
+        const button = node("button", "nlt-picker-trigger");
+        button.type = "button";
+        button.id = config.id + "PickerTrigger";
+        button.setAttribute("aria-haspopup", "listbox");
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-controls", config.id + "PickerList");
+        const selectedName = node("span", "nlt-picker-trigger-name");
+        const selectedSubtitle = node("span", "nlt-picker-trigger-subtitle");
+        selectedSubtitle.hidden = true;
+        const selectedCount = node("span", "nlt-picker-trigger-count");
+        const arrow = node("span", "nlt-picker-chevron");
+        arrow.setAttribute("aria-hidden", "true");
+        if (["room", "boarding", "formula"].includes(config.kind)) {
+            const triggerIcon = node("span", "nlt-icon nlt-icon-" + config.icon + " nlt-offer-trigger-icon");
+            triggerIcon.setAttribute("aria-hidden", "true");
+            button.append(triggerIcon);
+        }
+        if (config.kind === "formula") {
+            const selectedText = node("span", "nlt-picker-trigger-text");
+            selectedText.append(selectedName, selectedSubtitle);
+            button.append(selectedText, selectedCount, arrow);
+        } else {
+            button.append(selectedName, selectedCount, arrow);
+        }
+
+        const panel = node("div", "nlt-picker-panel");
+        panel.hidden = true;
+        const searchWrap = node("div", "nlt-picker-search-wrap");
+        const search = node("input", "nlt-picker-search");
+        search.type = "search";
+        search.placeholder = config.search;
+        search.setAttribute("aria-label", config.search);
+        search.autocomplete = "off";
+        searchWrap.append(search);
+        const list = node("div", "nlt-picker-list");
+        list.id = config.id + "PickerList";
+        list.setAttribute("role", "listbox");
+        list.setAttribute("aria-label", config.label);
+        list.tabIndex = 0;
+        const empty = node("p", "nlt-picker-empty", "Aucun résultat.");
+        empty.hidden = true;
+        empty.setAttribute("role", "status");
+        panel.append(searchWrap, list, empty);
+        shell.append(button, panel);
+
+        let visibleOptions = [];
+        let activeIndex = -1;
+        let activeValue = "";
+        const isOpen = () => !panel.hidden;
+
+        function updateTrigger() {
+            button.disabled = select.disabled;
+            const option = select.options[select.selectedIndex];
+            const info = option ? describe(option, config) : { name: config.label, count: "" };
+            const name = info.name || config.label;
+            selectedName.textContent = name;
+            selectedSubtitle.textContent = config.kind === "formula" ? info.subtitle || "" : "";
+            selectedSubtitle.hidden = !selectedSubtitle.textContent;
+            selectedCount.textContent = config.kind === "formula"
+                ? info.count || ""
+                : info.count
+                    ? info.count + (Number(info.count.replace(/\s/g, "")) === 1 ? " hôtel" : " hôtels")
+                    : "";
+            selectedCount.hidden = !info.count;
+            button.setAttribute("aria-label", config.label + " : " + name +
+                (selectedSubtitle.textContent ? ", " + selectedSubtitle.textContent : "") +
+                (info.count ? ", " + selectedCount.textContent : ""));
+            searchWrap.hidden = select.options.length <= 7;
+            if (select.disabled && isOpen()) close(false);
+        }
+
+        function positionPanel() {
+            if (!isOpen()) return;
+            const bounds = shell.getBoundingClientRect();
+            const below = Math.max(0, window.innerHeight - bounds.bottom - 12);
+            const above = Math.max(0, bounds.top - 12);
+            const useAbove = below < 250 && above > below;
+            shell.classList.toggle("nlt-picker-above", useAbove);
+            panel.style.setProperty("--picker-max-height", Math.max(110, Math.min(390, useAbove ? above : below)) + "px");
+        }
+
+        function highlight(index, scroll = false) {
+            activeIndex = Math.max(-1, Math.min(index, visibleOptions.length - 1));
+            const rows = Array.from(list.children);
+            for (let i = 0; i < rows.length; i++) rows[i].classList.toggle("nlt-picker-active", i === activeIndex);
+            if (activeIndex >= 0 && rows[activeIndex]) {
+                activeValue = visibleOptions[activeIndex].value;
+                list.setAttribute("aria-activedescendant", rows[activeIndex].id);
+                if (scroll) rows[activeIndex].scrollIntoView({ block: "nearest" });
+            } else {
+                activeValue = "";
+                list.removeAttribute("aria-activedescendant");
+            }
+        }
+
+        function render(keepActive = false) {
+            const query = normalize(search.value);
+            const previous = activeValue;
+            visibleOptions = Array.from(select.options).filter(option => !option.disabled && (
+                !query || normalize(option.textContent + " " + (window.NLTI18n?.sourceText(option) ?? "") + " " + describe(option, config).subtitle + " " + (window.NLTI18n?.t(describe(option, config).subtitle) ?? "")).includes(query)
+            ));
+            list.replaceChildren();
+            visibleOptions.forEach((option, index) => {
+                const data = describe(option, config);
+                const row = node("div", "nlt-picker-option");
+                row.id = config.id + "PickerOption" + index;
+                row.dataset.index = String(index);
+                row.setAttribute("role", "option");
+                const selected = option.value === select.value;
+                row.setAttribute("aria-selected", String(selected));
+                const pictogram = node("span", "nlt-picker-option-icon");
+                pictogram.setAttribute("aria-hidden", "true");
+                pictogram.append(node("span", "nlt-icon nlt-icon-" + config.icon));
+                const names = node("span", "nlt-picker-option-text");
+                names.append(node("strong", "nlt-picker-option-name", data.name));
+                if (data.subtitle) names.append(node("span", "nlt-picker-option-country", data.subtitle));
+                const count = node("span", "nlt-picker-option-count",
+                    config.kind === "formula" ? data.count : data.count ? "(" + data.count + ")" : "");
+                count.hidden = !data.count;
+                const check = node("span", "nlt-picker-option-check");
+                check.setAttribute("aria-hidden", "true");
+                check.textContent = selected ? "✓" : "";
+                row.append(pictogram, names, count, check);
+                list.append(row);
+            });
+            empty.hidden = visibleOptions.length > 0;
+            const preferred = visibleOptions.findIndex(option => option.value === (keepActive ? previous : select.value));
+            highlight(preferred >= 0 ? preferred : (visibleOptions.length ? 0 : -1));
+        }
+
+        function close(restoreFocus = false) {
+            if (!isOpen()) return;
+            panel.hidden = true;
+            field.classList.remove("nlt-picker-field-open");
+            shell.classList.remove("nlt-picker-above");
+            button.setAttribute("aria-expanded", "false");
+            list.removeAttribute("aria-activedescendant");
+            if (restoreFocus && !button.disabled) button.focus({ preventScroll: true });
+        }
+
+        function open() {
+            if (select.disabled) return;
+            for (const menu of menus) if (menu.select !== select) menu.close(false);
+            const travellers = document.getElementById("travellersPicker");
+            if (travellers) travellers.open = false;
+            search.value = "";
+            updateTrigger();
+            panel.hidden = false;
+            field.classList.add("nlt-picker-field-open");
+            button.setAttribute("aria-expanded", "true");
+            render(false);
+            positionPanel();
+            list.focus({ preventScroll: true });
+            highlight(activeIndex, true);
+        }
+
+        function choose(index) {
+            const option = visibleOptions[index];
+            if (!option || option.disabled || select.disabled) return;
+            const previous = select.value;
+            select.value = option.value;
+            updateTrigger();
+            close(true);
+            if (previous !== select.value) {
+                // Réutilise exactement les listeners de recherche déjà installés.
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+        }
+
+        button.addEventListener("click", () => isOpen() ? close(false) : open());
+        button.addEventListener("keydown", event => {
+            if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+                event.preventDefault();
+                if (!isOpen()) open();
+                if (event.key === "ArrowUp") highlight(visibleOptions.length - 1, true);
+            } else if (event.key === "Escape") close(true);
+        });
+
+        list.addEventListener("click", event => {
+            const row = event.target.closest(".nlt-picker-option");
+            if (row && list.contains(row)) choose(Number(row.dataset.index));
+        });
+        list.addEventListener("keydown", event => {
+            const keys = ["ArrowDown", "ArrowUp", "Home", "End", "Enter", " ", "Escape"];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+            if (event.key === "ArrowDown") highlight(activeIndex + 1, true);
+            if (event.key === "ArrowUp") highlight(Math.max(0, activeIndex - 1), true);
+            if (event.key === "Home") highlight(0, true);
+            if (event.key === "End") highlight(visibleOptions.length - 1, true);
+            if (event.key === "Enter" || event.key === " ") choose(activeIndex);
+            if (event.key === "Escape") close(true);
+        });
+        search.addEventListener("input", event => {
+            // La recherche dans le menu ne doit pas effacer les offres ou soumettre le formulaire.
+            event.stopPropagation();
+            render(false);
+        });
+        search.addEventListener("change", event => event.stopPropagation());
+        search.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                choose(activeIndex);
+            } else if (event.key === "Escape") {
+                event.preventDefault();
+                close(true);
+            } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                list.focus({ preventScroll: true });
+                highlight(Math.max(0, activeIndex), true);
+            }
+        });
+        field.addEventListener("focusout", event => {
+            if (isOpen() && event.relatedTarget && !field.contains(event.relatedTarget)) close(false);
+        });
+        select.addEventListener("change", () => {
+            updateTrigger();
+            if (isOpen()) render(false);
+        });
+        select.addEventListener("invalid", event => {
+            if (!select.disabled) {
+                event.preventDefault();
+                open();
+            }
+        });
+
+        // Le select reste dans le formulaire, avec le même identifiant et les mêmes valeurs.
+        field.append(shell);
+        select.classList.add("nlt-picker-native");
+        select.tabIndex = -1;
+        select.setAttribute("aria-hidden", "true");
+        if (label) label.htmlFor = button.id;
+        const observer = new MutationObserver(() => {
+            updateTrigger();
+            if (isOpen()) render(true);
+        });
+        observer.observe(select, { childList: true, subtree: true, characterData: true, attributes: true });
+        updateTrigger();
+        return { select, field, close, isOpen, updateTrigger, positionPanel, open,
+            destroy() { close(false); observer.disconnect(); } };
+    }
+
+    // Les listes de chambres et pensions sont recréées par hotels-api.js à chaque recherche.
+    function syncMenus() {
+        for (let i = menus.length - 1; i >= 0; i--) {
+            const menu = menus[i];
+            if (document.getElementById(menu.select.id) !== menu.select) {
+                menu.destroy();
+                menus.splice(i, 1);
+            }
+        }
+        for (const config of [...fields, ...offerFields]) {
+            const select = document.getElementById(config.id);
+            if (!select || menus.some(menu => menu.select === select)) continue;
+            const menu = mount(config);
+            if (menu) menus.push(menu);
+        }
+    }
+    syncMenus();
+    const offersGrid = document.getElementById("offersGrid");
+    if (offersGrid) {
+        const offersObserver = new MutationObserver(syncMenus);
+        offersObserver.observe(offersGrid, { childList: true, subtree: true });
+    }
+    // La liste des formules est créée dynamiquement à chaque demande de réservation.
+    const reservationSummary = document.getElementById("reservationSummary");
+    if (reservationSummary) {
+        const reservationObserver = new MutationObserver(syncMenus);
+        reservationObserver.observe(reservationSummary, { childList: true, subtree: true });
+    }
+    const reservationDialog = document.getElementById("reservationDialog");
+    if (reservationDialog) reservationDialog.addEventListener("close", () => {
+        for (const menu of menus) {
+            if (menu.select.id === "reservationFormula") menu.close(false);
+        }
+    });
+
+    // Fermer au clic extérieur et actualiser le libellé après les sélections programmatiques
+    // utilisées par les cartes d'hôtels (sans modifier hotels-api.js).
+    document.addEventListener("pointerdown", event => {
+        for (const menu of menus) if (menu.isOpen() && !menu.field.contains(event.target)) menu.close(false);
+    });
+    document.addEventListener("click", () => queueMicrotask(() => menus.forEach(menu => menu.updateTrigger())));
+    document.addEventListener("change", () => queueMicrotask(() => menus.forEach(menu => menu.updateTrigger())));
+    window.addEventListener("resize", () => menus.forEach(menu => menu.positionPanel()));
+})();
+
+</script>
+    <!-- Relier les boutons au moteur multilingue existant -->
+    <script id="nltLanguageSegmentScript">
+    (() => {
+        function initializeLanguageSegments() {
+            const select = document.getElementById("nltLanguage");
+            const buttons = document.querySelectorAll(".nlt-language-segments .nlt-lang-segment");
+            if (!select || !buttons.length) return;
+
+            function updateButtons() {
+                const language = window.NLTI18n?.language || "fr";
+                buttons.forEach(button => {
+                    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+                });
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener("click", () => {
+                    if (button.dataset.lang === window.NLTI18n?.language) return;
+                    select.value = button.dataset.lang;
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
+                });
+            });
+
+            document.addEventListener("nlt:languagechange", updateButtons);
+            updateButtons();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initializeLanguageSegments, { once: true });
+        } else {
+            initializeLanguageSegments();
+        }
+    })();
+    </script>
+</body>
+</html>
