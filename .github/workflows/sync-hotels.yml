@@ -3,6 +3,9 @@ name: NLT - Synchronisation des hotels
 on:
   workflow_dispatch:
 
+  schedule:
+    - cron: "17 2 * * *"
+
 permissions:
   contents: read
 
