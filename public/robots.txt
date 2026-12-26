@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nolimits-travels-by-eya.onrender.com/sitemap.xml
