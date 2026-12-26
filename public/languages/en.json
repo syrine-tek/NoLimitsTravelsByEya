@@ -353,5 +353,17 @@
   "Chambre Standard Vue Piscine": "Standard pool-view room",
   "Chambre Vue Jardin": "Garden-view room",
   "Chambre Vue Piscine": "Pool-view room",
-  "Tarif indicatif, disponibilité à confirmer. Base du tarif non précisée.": "Indicative rate, availability to be confirmed. Rate basis not specified."
+  "Tarif indicatif, disponibilité à confirmer. Base du tarif non précisée.": "Indicative rate, availability to be confirmed. Rate basis not specified.",
+  "Ventes flash": "Flash sales",
+  "Vente flash": "Flash sale",
+  "Découvrez les offres du moment, toutes destinations confondues.": "Discover the latest offers across all destinations.",
+  "Chargement des ventes flash…": "Loading flash sales…",
+  "Les ventes flash sont indisponibles en mode démonstration.": "Flash sales are unavailable in demo mode.",
+  "Aucune vente flash récente pour le moment. Choisissez une destination pour découvrir les hôtels.": "No recent flash sales at the moment. Choose a destination to discover hotels.",
+  "Ventes flash temporairement indisponibles. Vous pouvez rechercher un hôtel par destination.": "Flash sales are temporarily unavailable. You can search for a hotel by destination.",
+  "Vérifier cette offre": "Check this offer",
+  "Choisissez la destination de cet hôtel pour vérifier ses tarifs.": "Choose this hotel's destination to check its rates.",
+  "Cette vente flash doit être actualisée. Choisissez une destination pour vérifier les tarifs.": "This flash sale needs to be refreshed. Choose a destination to check rates.",
+  "Cet hôtel n’est pas disponible dans la liste actuelle. Choisissez un autre hôtel ou contactez notre agence.": "This hotel is not in the current list. Choose another hotel or contact our agency.",
+  "Réservation avant le": "Book by"
 }

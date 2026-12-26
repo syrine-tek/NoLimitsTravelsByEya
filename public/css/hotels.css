@@ -4523,3 +4523,72 @@ footer.footer .fa-facebook-f { --nlt-footer-icon: url("data:image/svg+xml,%3Csvg
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* Ventes flash : uniquement les cartes de l'accueil hôtels. */
+#flashHeading {
+    margin: 12px 0 18px;
+}
+#flashHeading h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--nlt-forest, #34452f);
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    line-height: 1.2;
+    margin: 0 0 7px;
+}
+#flashHeading .nlt-flash-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #f7e7d9;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+#flashHeading p {
+    margin: 0;
+    color: #65715d;
+    font-size: .95rem;
+}
+#hotelsGrid .nlt-flash-card .nlt-flash-badge {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #a33a28;
+    color: #fff;
+    font-size: .77rem;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 3px 12px rgba(42, 26, 20, .18);
+    pointer-events: none;
+}
+#hotelsGrid .nlt-flash-card .hotel-card-category {
+    left: auto;
+    right: auto;
+    inset-inline-start: 12px;
+}
+#hotelsGrid .nlt-flash-card .nlt-flash-price {
+    border-color: #e7d8ca;
+    background: #faf5ef;
+}
+#hotelsGrid .nlt-flash-card .hotel-card-price-value { color: #923522; }
+#hotelsGrid .nlt-flash-line {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+#hotelsGrid .nlt-flash-line b { color: #394530; font-weight: 650; }
+#hotelsGrid .nlt-flash-card .button-primary { text-align: start; }
+[dir="rtl"] #hotelsGrid .nlt-flash-card .nlt-action-arrow { transform: scaleX(-1); }
+@media (max-width: 400px) {
+    #hotelsGrid .nlt-flash-card .nlt-flash-badge { font-size: .73rem; padding: 7px 8px; }
+}

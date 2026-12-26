@@ -353,5 +353,17 @@
   "Chambre Standard Vue Piscine": "غرفة عادية بإطلالة على المسبح",
   "Chambre Vue Jardin": "غرفة بإطلالة على الحديقة",
   "Chambre Vue Piscine": "غرفة بإطلالة على المسبح",
-  "Tarif indicatif, disponibilité à confirmer. Base du tarif non précisée.": "سعر استرشادي والتوفر قيد التأكيد. أساس التسعير غير محدد."
+  "Tarif indicatif, disponibilité à confirmer. Base du tarif non précisée.": "سعر استرشادي والتوفر قيد التأكيد. أساس التسعير غير محدد.",
+  "Ventes flash": "عروض فلاش",
+  "Vente flash": "عرض فلاش",
+  "Découvrez les offres du moment, toutes destinations confondues.": "اكتشف أحدث العروض في جميع الوجهات.",
+  "Chargement des ventes flash…": "جارٍ تحميل عروض فلاش…",
+  "Les ventes flash sont indisponibles en mode démonstration.": "عروض فلاش غير متاحة في الوضع التجريبي.",
+  "Aucune vente flash récente pour le moment. Choisissez une destination pour découvrir les hôtels.": "لا توجد عروض فلاش حديثة حاليًا. اختر وجهة لاكتشاف الفنادق.",
+  "Ventes flash temporairement indisponibles. Vous pouvez rechercher un hôtel par destination.": "عروض فلاش غير متاحة مؤقتًا. يمكنك البحث عن فندق حسب الوجهة.",
+  "Vérifier cette offre": "تحقق من هذا العرض",
+  "Choisissez la destination de cet hôtel pour vérifier ses tarifs.": "اختر وجهة هذا الفندق للتحقق من أسعاره.",
+  "Cette vente flash doit être actualisée. Choisissez une destination pour vérifier les tarifs.": "يجب تحديث هذا العرض. اختر وجهة للتحقق من الأسعار.",
+  "Cet hôtel n’est pas disponible dans la liste actuelle. Choisissez un autre hôtel ou contactez notre agence.": "هذا الفندق غير موجود في القائمة الحالية. اختر فندقًا آخر أو اتصل بوكالتنا.",
+  "Réservation avant le": "الحجز قبل"
 }

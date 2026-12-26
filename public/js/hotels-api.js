@@ -53,6 +53,8 @@
     let fallbackReservation = null;
     let searching = false;
     let initialCity = true;
+    let cities = [];
+    const flashHeading = $("flashHeading");
     let detailMode = false;
     const hotelPhotos = new Map();
     const hotelDetailsCache = new Map();
@@ -214,6 +216,7 @@
     function setDetailMode(enabled) {
         detailMode = Boolean(enabled);
         for (const part of catalogueParts) part.hidden = detailMode;
+        if (flashHeading) flashHeading.hidden = detailMode || Boolean(ui.destination.value);
         backToCatalogue.hidden = !detailMode;
     }
 
@@ -315,10 +318,11 @@
             for (const city of data.cities || []) {
                 ui.destination.add(new Option(`${city.name} (${city.hotelCount || 0} hôtels)`, String(city.id)));
             }
+            cities = array(data.cities);
             ui.destination.disabled = false;
-            ui.destination.value = data.cities?.some(c => String(c.id) === "34") ? "34" : "";
-            if (!ui.destination.value && data.cities?.length) ui.destination.value = String(data.cities[0].id);
-            await loadHotels(ui.destination.value);
+            // Aucune destination imposée : proposer les ventes flash à l'ouverture.
+            ui.destination.value = "";
+            await loadHotels("");
         } catch (error) {
             setStatus(ui.mode, error.message, true);
             setStatus(ui.hotelStatus, "Impossible de charger les destinations : " + error.message, true);
@@ -484,11 +488,15 @@
         ui.tag.replaceChildren(new Option("Tous les équipements", ""));
         ui.tag.disabled = true;
         allHotels = [];
+        ui.hotels.replaceChildren();
         setHeroStatus();
         renderCatalogue();
-        setStatus(ui.hotelStatus, cityId ? "Chargement des hôtels…" : "Sélectionnez une destination.");
+        setStatus(ui.hotelStatus, cityId ? "Chargement des hôtels…" : "Chargement des ventes flash…");
         updateSearchButton();
-        if (!cityId) return;
+        if (!cityId) {
+            await loadFlashHotels(seq, hotelController.signal);
+            return;
+        }
 
         try {
             const data = await getJSON("/hotels/by-city?cityId=" + encodeURIComponent(cityId), { signal: hotelController.signal });
@@ -736,7 +744,148 @@
         return media;
     }
 
+    // Les promotions d'accueil proviennent exclusivement du catalogue synchronisé.
+    // On conserve la règle de fraîcheur et les contrôles de dates du site existant.
+    async function loadFlashHotels(seq, signal) {
+        if (demoMode) {
+            setStatus(ui.hotelStatus, "Les ventes flash sont indisponibles en mode démonstration.");
+            return;
+        }
+        try {
+            const [catalogue, promotions] = await Promise.all([
+                getJSON("/catalogue/hotels", { signal }),
+                getJSON("/catalogue/offers", { signal })
+            ]);
+            if (signal.aborted || seq !== hotelSeq || ui.destination.value) return;
+            const byId = new Map(array(catalogue.hotels).map(hotel => [String(hotel.id), hotel]));
+            const flash = new Map();
+            for (const offer of array(promotions.offers)) {
+                if (normalize(offer.tag).replace(/\s+/g, " ") !== "vente flash" || !validCatalogueOffer(offer)) continue;
+                const id = String(offer.hotelId);
+                const hotel = byId.get(id);
+                if (!hotel || !hotel.name) continue;
+                if (offer.hotelName && hotelNameKey(offer.hotelName) !== hotelNameKey(hotel.name)) continue;
+                const current = flash.get(id);
+                // Une carte par hôtel : privilégier la promotion relevée le plus récemment.
+                if (!current || Date.parse(offer.observedAt) > Date.parse(current.offer.observedAt) ||
+                    (offer.observedAt === current.offer.observedAt && Number(offer.price) < Number(current.offer.price))) {
+                    flash.set(id, { hotel, offer });
+                }
+            }
+            const entries = [...flash.values()].sort((a, b) =>
+                a.hotel.name.localeCompare(b.hotel.name, "fr"));
+            ui.hotels.replaceChildren(...entries.map(({ hotel, offer }) => createFlashCard(hotel, offer)));
+            setStatus(ui.hotelStatus, entries.length ? "" : "Aucune vente flash récente pour le moment. Choisissez une destination pour découvrir les hôtels.");
+        } catch (error) {
+            if (signal.aborted || seq !== hotelSeq || ui.destination.value) return;
+            setStatus(ui.hotelStatus, "Ventes flash temporairement indisponibles. Vous pouvez rechercher un hôtel par destination.", true);
+        }
+    }
+
+    function flashLine(label, value) {
+        const row = element("small", null, "nlt-flash-line");
+        row.append(element("span", label), document.createTextNode(" : "), element("b", value));
+        return row;
+    }
+
+    function createFlashCard(hotel, offer) {
+        const card = element("article", null, "hotel-card nlt-flash-card");
+        const media = createCardMedia(hotel);
+        const badge = element("span", null, "nlt-flash-badge");
+        badge.append(element("span", "⚡", "nlt-flash-symbol"), element("span", "Vente flash"));
+        const discount = Number(offer.discountPercent);
+        if (Number.isFinite(discount) && discount > 0 && discount <= 100) {
+            badge.append(element("b", "-" + discount + "%"));
+        }
+        media.append(badge);
+        card.append(media);
+
+        const content = element("div", null, "hotel-card-content");
+        const display = hotelDisplayName(hotel.name);
+        content.append(element("h3", display.name));
+        const place = [hotel.cityName || hotel.city, hotel.country].filter(Boolean).join(", ");
+        if (place) {
+            const location = element("p", null, "hotel-card-location");
+            location.append(icon("pin"), element("span", place));
+            content.append(location);
+        }
+        if (display.policy) {
+            const policy = element("p", null, "nlt-card-policy");
+            policy.append(icon("users"), element("span", display.policy));
+            content.append(policy);
+        }
+
+        const price = element("div", null, "hotel-card-price nlt-flash-price");
+        const amount = element("div", null, "hotel-card-price-amount");
+        amount.append(element("strong", displayPrice(offer.price), "hotel-card-price-value"));
+        if (offer.priceBasis === "per_night" || offer.priceBasis === "per_stay") {
+            amount.append(element("span", offer.priceBasis === "per_night" ? "/ nuit" : "/ séjour", "hotel-card-price-basis"));
+        }
+        price.append(element("span", "Tarif repéré", "hotel-card-price-label"), amount,
+            flashLine("Arrivée", formatDate(offer.checkIn)), flashLine("Départ", formatDate(offer.checkOut)));
+        if (offer.adults != null) price.append(flashLine("Adultes", offer.adults));
+        if (offer.children != null) price.append(flashLine("Enfants", offer.children));
+        if (offer.rooms != null) price.append(flashLine("Chambres", offer.rooms));
+        if (offer.bookingValidUntil) price.append(flashLine("Réservation avant le", formatDate(offer.bookingValidUntil)));
+        price.append(element("small", "Tarif indicatif, disponibilité à confirmer."));
+        if (!priceBasisLabel(offer.priceBasis)) price.append(element("small", "Base du tarif non précisée."));
+
+        const button = element("button", "Vérifier cette offre", "button button-primary");
+        button.type = "button";
+        button.append(element("span", "→", "nlt-action-arrow"));
+        button.addEventListener("click", () => openFlashHotel(hotel, offer, button));
+        const actions = element("div", null, "hotel-card-actions");
+        actions.append(button);
+        const footer = element("div", null, "hotel-card-footer");
+        footer.append(price, actions);
+        content.append(footer);
+        card.append(content);
+        return card;
+    }
+
+    async function openFlashHotel(hotel, offer, button) {
+        // Ne jamais utiliser un ID de ville inventé ni envoyer le prix collecté
+        // comme un tarif de réservation. Le moteur live vérifie le séjour.
+        const cityName = normalize(hotel.cityName || hotel.city);
+        const city = cities.find(item => normalize(item.name) === cityName);
+        if (!city) {
+            setHeroStatus("Choisissez la destination de cet hôtel pour vérifier ses tarifs.", true);
+            ui.form.scrollIntoView({ behavior: "smooth", block: "start" });
+            ($("destinationPickerTrigger") || ui.destination).focus();
+            return;
+        }
+        if (!validCatalogueOffer(offer)) {
+            setStatus(ui.hotelStatus, "Cette vente flash doit être actualisée. Choisissez une destination pour vérifier les tarifs.", true);
+            return;
+        }
+
+        button.disabled = true;
+        ui.destination.value = String(city.id);
+        ui.name.value = "";
+        ui.stars.value = "0";
+        // Le clic explicite sur une offre charge ses dates, sans modifier les voyageurs.
+        ui.checkIn.value = offer.checkIn;
+        ui.checkOut.min = nextDay(offer.checkIn);
+        ui.checkOut.value = offer.checkOut;
+        const pending = loadHotels(ui.destination.value);
+        const seq = hotelSeq;
+        await pending;
+        if (seq !== hotelSeq || ui.destination.value !== String(city.id)) return;
+        const liveHotel = allHotels.find(item => sameHotel(item, hotel));
+        if (liveHotel) {
+            selectHotel(liveHotel, true);
+        } else {
+            setHeroStatus("Cet hôtel n’est pas disponible dans la liste actuelle. Choisissez un autre hôtel ou contactez notre agence.", true);
+            ui.form.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
     function renderCatalogue() {
+        if (!ui.destination.value) {
+            // Les anciennes cartes de la destination ne doivent jamais rester affichées.
+            ui.count.textContent = "";
+            return;
+        }
         const query = normalize(ui.name.value);
         const min = Number(ui.stars.value);
         const filtered = allHotels.filter(hotel =>
