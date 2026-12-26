@@ -1,0 +1,79 @@
+NO LIMITS TRAVELS BY EYA — VERSION 5.0 MULTILINGUE
+================================================
+FRANÇAIS / ENGLISH / العربية
+
+1. ARRÊTER ET SAUVEGARDER
+Fermez le serveur Node avec Ctrl+C.
+Faites une copie de votre projet actuel NoLimitsTravelsByEya avant de remplacer des fichiers.
+
+2. INSTALLER
+Décompressez NoLimitsTravels_Multilingue_FR_EN_AR.zip.
+Copiez le contenu de l'archive dans :
+C:\Users\MSI\Desktop\NoLimitsTravelsByEya\
+(ou dans le dossier réellement servi par express.static si différent).
+Acceptez le remplacement des fichiers ayant le même nom.
+Conservez tous les autres fichiers et dossiers : images, vidéos, backend, agent, js/script.js, fichiers de configuration.
+Ne remplacez pas les clés Supabase ou votre fichier .nlt-agent.env.
+Le dossier "languages" doit être au même niveau que index.html et hotels.html.
+Le logo et la photo de l'agence ne sont pas remplacés. Si vous avez renommé
+votre photo après la dernière version fournie, conservez son chemin actuel
+dans index.html (la version de départ utilise images/AGENCE.jpeg).
+
+3. REDÉMARRER (POWERSHELL)
+cd "C:\Users\MSI\Desktop\NoLimitsTravelsByEya\backend"
+$env:NLT_MODE = "live"
+node server.js
+
+Ouvrez http://127.0.0.1:3001/index.html et http://127.0.0.1:3001/hotels.html.
+Ctrl+F5 pour vider le cache de ces pages.
+Ne pas ouvrir index.html ou hotels.html directement avec file:// :
+les dictionnaires JSON doivent être chargés via votre serveur HTTP.
+
+4. TESTER
+- Dans l'en-tête : sélecteur FR / EN / AR.
+- Passez en anglais puis en arabe : navigation, footer, galerie, recherche,
+  listes personnalisées des destinations, formules, voyageurs, tarifs.
+- En arabe, le sens de lecture devient droite vers gauche.
+- Passez d'une page à l'autre : la langue reste mémorisée sur la même origine.
+- Changez la langue pendant une recherche : dates, identifiants API,
+  prix et données de réservation sont conservés.
+- Envoyez une demande de test : WhatsApp ouvre toujours le 24 063 569
+  (+21624063569), avec la demande structurée en français.
+  La personne doit encore appuyer sur Envoyer dans WhatsApp.
+
+5. DESCRIPTIONS ET DONNÉES EN PROVENANCE DU CATALOGUE
+Les libellés locaux ont un dictionnaire FR/EN/AR. Les noms des hôtels et
+les valeurs de recherche sont conservés. Une description récupérée
+du site source reste inchangée si aucune traduction n'est fournie.
+Un libellé "Original description" ou son équivalent arabe le signale.
+Les listes d'équipements et de formules traduisent les libellés connus :
+les nouvelles formulations provenant de l'API peuvent rester en français.
+Pour traduire automatiquement toutes les descriptions plus tard :
+- ajouter une traduction à votre agent de scraping (ou une tâche dédiée) ;
+- conserver les descriptions originales et les versions en anglais/arabe ;
+- transmettre description_en et description_ar via catalogue.js/API.
+  Le frontend accepte aussi translations.en.description et translations.ar.description.
+Cela implique une étape séparée côté backend/Supabase.
+Ici, aucun appel à une API de traduction payante, et aucun changement
+de votre scraper, de votre base Supabase ou de server.js.
+
+6. FICHIERS
+index.html                Page d'accueil complète
+hotels.html               Page hôtels complète et menus visuels
+css/style.css             Style de la page d'accueil existant
+css/hotels.css            Style hôtels existant
+css/rtl.css               Sélecteur, adaptation RTL et alignement voyageurs
+js/galerie.js              Galerie photos et vidéos avec titres localisés
+js/hotels-api.js          Recherche et réservation existantes (affichage multilingue)
+js/i18n.js                Moteur de langue et mémorisation du choix
+languages/fr.json         Dictionnaire français
+languages/en.json         Dictionnaire anglais
+languages/ar.json         Dictionnaire arabe
+
+Les dictionnaires ont une clé en français commune, et une traduction.
+Pour ajouter un libellé, ajoutez la même clé française aux trois JSON
+en respectant leur syntaxe. Le changement est pris en compte après Ctrl+F5.
+
+Contrôles effectués : syntaxe JavaScript, dictionnaires, modèles de recherche
+et réservation, menus et changement de langue en environnement simulé.
+Le rendu réel sur votre navigateur et l'API de votre PC restent à vérifier.
