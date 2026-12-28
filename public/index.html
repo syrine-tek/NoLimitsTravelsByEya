@@ -114,67 +114,6 @@
 }
     </script>
 <meta name="google-site-verification" content="IJ7pAHfOoRZz-GMuCf9v8ytU8WQKFnGSvfQkx01WfH0" />
-    <!-- SECTION ÉQUIPE : styles isolés -->
-    <style id="nltTeamStyle">
-        .nlt-team {
-            box-sizing: border-box;
-            max-width: 920px;
-            margin: clamp(42px, 6vw, 78px) auto 0;
-            text-align: center;
-        }
-
-        .nlt-team h2 {
-            margin: 0 0 clamp(20px, 3vw, 32px);
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(30px, 4vw, 46px);
-            font-weight: 600;
-            line-height: 1.2;
-            color: var(--secondary, #4B5640);
-        }
-
-        .nlt-team-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: start;
-            gap: clamp(14px, 3vw, 30px);
-            width: 100%;
-            max-width: 830px;
-            margin-inline: auto;
-        }
-
-        .nlt-team-photo {
-            margin: 0;
-            padding: 7px;
-            min-width: 0;
-            background: #e5e9de;
-            border: 1px solid #d9dfd2;
-            border-radius: 18px;
-            box-shadow: 0 8px 26px rgba(75, 86, 64, 0.10);
-            overflow: hidden;
-        }
-
-        .nlt-team-photo img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1365 / 2048;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        @media (max-width: 600px) {
-            .nlt-team-grid {
-                grid-template-columns: minmax(0, 1fr);
-                max-width: 430px;
-                gap: 16px;
-            }
-
-            .nlt-team-photo {
-                padding: 5px;
-                border-radius: 14px;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -350,25 +289,6 @@
         </article>
 
     </div>
-
-    <!-- NOTRE ÉQUIPE -->
-    <section id="equipe" class="nlt-team" aria-labelledby="nltTeamTitle">
-        <h2 id="nltTeamTitle">Notre équipe</h2>
-        <div class="nlt-team-grid">
-            <figure class="nlt-team-photo">
-                <img src="images/equipe-agence.JPEG"
-                     alt="Notre équipe"
-                     width="1365" height="2048"
-                     loading="lazy" decoding="async">
-            </figure>
-            <figure class="nlt-team-photo">
-                <img src="images/equipe-portrait.JPEG"
-                     alt="Notre équipe"
-                     width="1365" height="2048"
-                     loading="lazy" decoding="async">
-            </figure>
-        </div>
-    </section>
 
 </section>
 
@@ -792,6 +712,42 @@
         <span class="gallery-overlay">
             <i class="fa-solid fa-expand"></i>
             <span>Notre espace d'accueil</span>
+        </span>
+
+    </button>
+
+
+    <!-- PHOTO 5 : NOTRE ÉQUIPE -->
+    <button type="button" class="gallery-item"
+            data-type="photo"
+            data-src="images/equipe-agence.jpeg"
+            aria-label="Agrandir la photo de notre équipe">
+
+        <img src="images/equipe-agence.jpeg"
+             alt="Notre équipe"
+             loading="lazy" decoding="async">
+
+        <span class="gallery-overlay">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+            <span>Notre équipe</span>
+        </span>
+
+    </button>
+
+
+    <!-- PHOTO 6 : NOTRE ÉQUIPE -->
+    <button type="button" class="gallery-item"
+            data-type="photo"
+            data-src="images/equipe-portrait.jpeg"
+            aria-label="Agrandir la photo de notre équipe">
+
+        <img src="images/equipe-portrait.jpeg"
+             alt="Notre équipe"
+             loading="lazy" decoding="async">
+
+        <span class="gallery-overlay">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+            <span>Notre équipe</span>
         </span>
 
     </button>
