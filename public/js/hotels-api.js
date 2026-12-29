@@ -277,10 +277,47 @@
         ui.travellersSummary.textContent = `${rooms.length} chambre${rooms.length === 1 ? "" : "s"} · ${occupantsLabel({ rooms })}`;
     }
 
+    // Une borne technique évite de créer un nombre excessif de champs.
+    const MAX_ROOMS = 100;
+
+    function validRoomCount(input) {
+        const value = Number(input.value);
+        return Number.isSafeInteger(value) && value >= 1 && value <= MAX_ROOMS &&
+            input.checkValidity() ? value : 0;
+    }
+
+    function commitRoomCountOnEnter(input) {
+        input.addEventListener("keydown", event => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            input.blur();
+        });
+    }
+
+    function createRoomCountInput(id, value, className = "") {
+        const input = element("input", null, className);
+        input.type = "number";
+        input.id = id;
+        input.min = "1";
+        input.max = String(MAX_ROOMS);
+        input.step = "1";
+        input.inputMode = "numeric";
+        input.required = true;
+        input.value = String(value);
+        commitRoomCountOnEnter(input);
+        return input;
+    }
+
     function generateRooms() {
+        const count = validRoomCount(ui.roomCount);
+        if (!count) return;
         const previous = getRooms();
+        if (previous.length === count) {
+            updateTravellersSummary();
+            return;
+        }
         ui.rooms.replaceChildren();
-        for (let i = 1; i <= Number(ui.roomCount.value); i++) {
+        for (let i = 1; i <= count; i++) {
             const saved = previous[i-1] || { adults: 2, children: 0, childrenAges: [] };
             const room = element("div", null, "room-block");
             room.appendChild(element("h3", `Chambre ${i}`));
@@ -1208,30 +1245,19 @@
         priceText.setAttribute("aria-live", "polite");
         // Le nombre de chambres est modifiable directement dans la formule.
         // Les valeurs autorisées sont celles du formulaire principal.
-        const roomCountSelect = element("select");
-        roomCountSelect.id = "offerRoomCountChoice";
-        for (const option of ui.roomCount.options) {
-            const count = Number(option.value);
-            if (Number.isInteger(count) && count > 0 && !option.disabled) {
-                roomCountSelect.add(new Option(
-                    `${count} chambre${count > 1 ? "s" : ""}`,
-                    String(count)
-                ));
-            }
-        }
-        roomCountSelect.value = String(payload.rooms.length);
+        const roomCountSelect = createRoomCountInput("offerRoomCountChoice", payload.rooms.length);
 
         const roomCount = field("Chambres demandées", roomCountSelect);
         roomCount.classList.add("offer-room-count");
         roomCountSelect.addEventListener("change", () => {
-            const value = roomCountSelect.value;
-            const allowed = [...ui.roomCount.options].some(
-                option => option.value === value && !option.disabled
-            );
-            if (!allowed || searching) {
+            const count = validRoomCount(roomCountSelect);
+            if (!count || searching) {
+                if (!count) roomCountSelect.reportValidity();
                 roomCountSelect.value = String(payload.rooms.length);
+                refreshSelection();
                 return;
             }
+            const value = String(count);
             if (value === ui.roomCount.value) return;
             ui.roomCount.value = value;
             // Génère les chambres, actualise les occupants et invalide l'ancien tarif.
@@ -1250,6 +1276,9 @@
         const action = element("div", null, "offer-picker-action");
         const next = element("button", "Continuer", "button whatsapp-booking-btn");
         next.type = "button";
+        roomCountSelect.addEventListener("input", () => {
+            next.disabled = validRoomCount(roomCountSelect) !== payload.rooms.length || !chosenOffer;
+        });
         action.appendChild(next);
 
         row.append(
@@ -1287,7 +1316,7 @@
             const compatible = matchingRoomOffers().filter(offer => offerBoardingName(offer) === boardingSelect.value);
             // Si plusieurs tarifs existent, choisir le moins cher réellement retourné.
             chosenOffer = compatible[0] || null;
-            next.disabled = !chosenOffer;
+            next.disabled = !chosenOffer || validRoomCount(roomCountSelect) !== payload.rooms.length;
             renderOfferPrice(priceText, chosenOffer ? chosenOffer.price : null);
             status.textContent = chosenOffer ? offerAvailability(chosenOffer, data.demo) : "Aucune offre";
             const discount = chosenOffer ? getDiscount(chosenOffer, data.demo) : null;
@@ -1301,7 +1330,7 @@
         roomSelect.addEventListener("change", refreshBoarding);
         boardingSelect.addEventListener("change", refreshSelection);
         next.addEventListener("click", () => {
-            if (chosenOffer) openReservation(data, chosenOffer, payload);
+            if (chosenOffer && validRoomCount(roomCountSelect) === payload.rooms.length) openReservation(data, chosenOffer, payload);
         });
         refreshBoarding();
 
@@ -1347,6 +1376,12 @@
 
     ui.form.addEventListener("submit", async event => {
         event.preventDefault();
+        if (!validRoomCount(ui.roomCount)) {
+            ui.travellersPicker.open = true;
+            ui.roomCount.reportValidity();
+            return;
+        }
+        generateRooms();
         if (!ui.form.reportValidity() || searching || !ui.destination.value || ui.hotel.disabled) return;
         ui.travellersPicker.open = false;
         setHeroStatus();
@@ -1523,19 +1558,7 @@
         const nightMetric = element("div", null, "nlt-ticket-metric");
         nightMetric.append(icon("moon"), nightValue, element("small", "Nuitées"));
 
-        const count = element("select", null, "nlt-metric-select");
-        count.id = "reservationRoomCount";
-        count.required = true;
-        const allowed = [...ui.roomCount.options].filter(option =>
-            Number.isInteger(Number(option.value)) && Number(option.value) > 0 && !option.disabled
-        );
-        for (const option of allowed) {
-            count.add(new Option(option.value, option.value));
-        }
-        if (!allowed.some(option => Number(option.value) === state.payload.rooms.length)) {
-            count.add(new Option(String(state.payload.rooms.length), String(state.payload.rooms.length)));
-        }
-        count.value = String(state.payload.rooms.length);
+        const count = createRoomCountInput("reservationRoomCount", state.payload.rooms.length, "nlt-metric-select");
         const countLabel = element("label", "Chambres");
         countLabel.htmlFor = count.id;
         const countMetric = element("div", null, "nlt-ticket-metric");
@@ -1699,7 +1722,7 @@
                 [row.adults, row.children, ...row.ages])];
             return inputs.every(input => input.checkValidity()) &&
                 draft.checkIn && draft.checkOut && nights(draft) > 0 &&
-                draft.rooms.length === Number(count.value) &&
+                validRoomCount(count) > 0 && draft.rooms.length === validRoomCount(count) &&
                 draft.rooms.every(room => room.adults >= 1 && room.adults <= 4 &&
                     room.children >= 0 && room.children <= 3 &&
                     room.childrenAges.length === room.children &&
@@ -1772,9 +1795,33 @@
             schedule();
         });
         departure.addEventListener("input", schedule);
-        count.addEventListener("change", () => {
-            renderRooms(readRooms());
+        let roomCountDirty = false;
+        count.addEventListener("input", () => {
+            roomCountDirty = true;
+            // Ne jamais envoyer une réservation avec la composition ou le prix précédent.
+            invalidateRequest();
+            state.valid = false;
+            state.pending = false;
+            state.offer = null;
+            formula.disabled = true;
+            updatePrice();
+            setSendEnabled(false);
+        });
+        function commitReservationRoomCount() {
+            roomCountDirty = false;
+            const requested = validRoomCount(count);
+            if (!requested) {
+                count.reportValidity();
+                schedule();
+                return;
+            }
+            const previous = readRooms();
+            if (previous.length !== requested) renderRooms(previous);
             schedule();
+        }
+        count.addEventListener("change", commitReservationRoomCount);
+        count.addEventListener("blur", () => {
+            if (roomCountDirty) commitReservationRoomCount();
         });
 
         renderRooms(state.payload.rooms);
@@ -1928,9 +1975,15 @@
         ui.stars.value = "0";
         loadHotels(ui.destination.value);
     });
+    commitRoomCountOnEnter(ui.roomCount);
     ui.roomCount.addEventListener("change", generateRooms);
     ui.rooms.addEventListener("change", updateTravellersSummary);
     ui.applyTravellers.addEventListener("click", () => {
+        if (!validRoomCount(ui.roomCount)) {
+            ui.roomCount.reportValidity();
+            return;
+        }
+        generateRooms();
         const invalid = [...ui.travellersPicker.querySelectorAll("input, select")].find(input => !input.checkValidity());
         if (invalid) { invalid.reportValidity(); return; }
         updateTravellersSummary();
